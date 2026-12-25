@@ -1,0 +1,31 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "create:crafting_water_wheel"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "pattern": [
+      "SSS",
+      "SCS",
+      "SSS"
+    ],
+    "key": {
+      "S": {
+        "tag": "minecraft:planks"
+      },
+      "C": {
+        "item": "create:shaft"
+      }
+    },
+    "unlock": {
+      "context": "AlwaysUnlocked"
+    },
+    "result": {
+      "item": "create:water_wheel",
+      "count": 1
+    }
+  }
+}

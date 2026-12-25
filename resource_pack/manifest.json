@@ -1,0 +1,37 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Create: Bedrock Mechanics (Resources)",
+    "description": "Original procedural textures, flipbook animations, block models and UI text.",
+    "uuid": "74d3d1c4-a10e-48cf-bdd9-8ea101ef3d9b",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "description": "Textures, models and flipbooks",
+      "uuid": "76ace8f6-40c9-4776-ae01-9f9807db42f0",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "metadata": {
+    "authors": [
+      "Create: Bedrock Mechanics contributors"
+    ],
+    "license": "MIT",
+    "product_type": "addon"
+  }
+}

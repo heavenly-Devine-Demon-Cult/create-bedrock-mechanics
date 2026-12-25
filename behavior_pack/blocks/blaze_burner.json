@@ -1,0 +1,55 @@
+{
+  "format_version": "1.21.80",
+  "minecraft:block": {
+    "description": {
+      "identifier": "create:blaze_burner",
+      "menu_category": {
+        "category": "construction"
+      },
+      "states": {
+        "create:lit": {
+          "values": [
+            0,
+            1
+          ]
+        }
+      }
+    },
+    "components": {
+      "minecraft:display_name": "Blaze Burner",
+      "minecraft:destructible_by_mining": {
+        "seconds_to_destroy": 2.0
+      },
+      "minecraft:destructible_by_explosion": {
+        "explosion_resistance": 3.0
+      },
+      "minecraft:map_color": "#4a464a",
+      "minecraft:custom_components": [
+        "create:burner"
+      ],
+      "minecraft:geometry": "geometry.create.cube_all",
+      "minecraft:material_instances": {
+        "*": {
+          "texture": "create_blaze_burner",
+          "render_method": "opaque",
+          "ambient_occlusion": true
+        }
+      }
+    },
+    "permutations": [
+      {
+        "condition": "q.block_state('create:lit') == 1",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "create_blaze_burner_lit",
+              "render_method": "opaque",
+              "ambient_occlusion": true
+            }
+          },
+          "minecraft:light_emission": 13
+        }
+      }
+    ]
+  }
+}

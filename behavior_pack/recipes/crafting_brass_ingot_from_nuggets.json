@@ -1,0 +1,28 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "create:crafting_brass_ingot_from_nuggets"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "pattern": [
+      "BBB",
+      "BBB",
+      "BBB"
+    ],
+    "key": {
+      "B": {
+        "item": "create:brass_nugget"
+      }
+    },
+    "unlock": {
+      "context": "AlwaysUnlocked"
+    },
+    "result": {
+      "item": "create:brass_ingot",
+      "count": 1
+    }
+  }
+}

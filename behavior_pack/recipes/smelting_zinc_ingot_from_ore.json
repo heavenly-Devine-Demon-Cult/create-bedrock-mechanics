@@ -1,0 +1,19 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_furnace": {
+    "description": {
+      "identifier": "create:smelting_zinc_ingot_from_ore"
+    },
+    "tags": [
+      "furnace",
+      "blast_furnace"
+    ],
+    "unlock": [
+      {
+        "item": "create:zinc_ore"
+      }
+    ],
+    "input": "create:zinc_ore",
+    "output": "create:zinc_ingot"
+  }
+}

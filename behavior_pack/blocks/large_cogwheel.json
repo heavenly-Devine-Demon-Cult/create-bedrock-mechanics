@@ -1,0 +1,61 @@
+{
+  "format_version": "1.21.80",
+  "minecraft:block": {
+    "description": {
+      "identifier": "create:large_cogwheel",
+      "menu_category": {
+        "category": "construction"
+      },
+      "states": {
+        "create:axis": {
+          "values": [
+            1,
+            0,
+            2
+          ]
+        },
+        "create:running": {
+          "values": [
+            0,
+            1
+          ]
+        }
+      }
+    },
+    "components": {
+      "minecraft:display_name": "Large Cogwheel",
+      "minecraft:destructible_by_mining": {
+        "seconds_to_destroy": 1.8
+      },
+      "minecraft:destructible_by_explosion": {
+        "explosion_resistance": 3.0
+      },
+      "minecraft:map_color": "#6d5a44",
+      "minecraft:custom_components": [
+        "create:kinetic"
+      ],
+      "minecraft:geometry": "geometry.create.cube_all",
+      "minecraft:material_instances": {
+        "*": {
+          "texture": "create_large_cogwheel",
+          "render_method": "opaque",
+          "ambient_occlusion": true
+        }
+      }
+    },
+    "permutations": [
+      {
+        "condition": "q.block_state('create:running') == 1",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "create_large_cogwheel_running",
+              "render_method": "opaque",
+              "ambient_occlusion": true
+            }
+          }
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "format_version": "1.21.80",
+  "minecraft:item": {
+    "description": {
+      "identifier": "create:whisk",
+      "menu_category": {
+        "category": "items"
+      }
+    },
+    "components": {
+      "minecraft:display_name": {
+        "value": "Whisk"
+      },
+      "minecraft:icon": {
+        "textures": {
+          "default": "create_whisk"
+        }
+      },
+      "minecraft:max_stack_size": 64
+    }
+  }
+}

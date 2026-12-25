@@ -1,0 +1,497 @@
+[
+  {
+    "flipbook_texture": "textures/blocks/create_clutch_running",
+    "atlas_tile": "create_clutch_running",
+    "ticks_per_frame": 2,
+    "frames": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  {
+    "flipbook_texture": "textures/blocks/create_cogwheel_running",
+    "atlas_tile": "create_cogwheel_running",
+    "ticks_per_frame": 2,
+    "frames": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  {
+    "flipbook_texture": "textures/blocks/create_creative_motor_end_running",
+    "atlas_tile": "create_creative_motor_end_running",
+    "ticks_per_frame": 2,
+    "frames": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  {
+    "flipbook_texture": "textures/blocks/create_creative_motor_side_running",
+    "atlas_tile": "create_creative_motor_side_running",
+    "ticks_per_frame": 2,
+    "frames": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  {
+    "flipbook_texture": "textures/blocks/create_crushing_wheels_end_running",
+    "atlas_tile": "create_crushing_wheels_end_running",
+    "ticks_per_frame": 2,
+    "frames": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  {
+    "flipbook_texture": "textures/blocks/create_crushing_wheels_side_running",
+    "atlas_tile": "create_crushing_wheels_side_running",
+    "ticks_per_frame": 2,
+    "frames": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  {
+    "flipbook_texture": "textures/blocks/create_deployer_front_running",
+    "atlas_tile": "create_deployer_front_running",
+    "ticks_per_frame": 2,
+    "frames": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  {
+    "flipbook_texture": "textures/blocks/create_deployer_side_running",
+    "atlas_tile": "create_deployer_side_running",
+    "ticks_per_frame": 2,
+    "frames": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  {
+    "flipbook_texture": "textures/blocks/create_encased_chain_drive_running",
+    "atlas_tile": "create_encased_chain_drive_running",
+    "ticks_per_frame": 2,
+    "frames": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  {
+    "flipbook_texture": "textures/blocks/create_encased_fan_front_running",
+    "atlas_tile": "create_encased_fan_front_running",
+    "ticks_per_frame": 2,
+    "frames": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  {
+    "flipbook_texture": "textures/blocks/create_encased_fan_side_running",
+    "atlas_tile": "create_encased_fan_side_running",
+    "ticks_per_frame": 2,
+    "frames": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  {
+    "flipbook_texture": "textures/blocks/create_gearbox_running",
+    "atlas_tile": "create_gearbox_running",
+    "ticks_per_frame": 2,
+    "frames": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  {
+    "flipbook_texture": "textures/blocks/create_gearshift_running",
+    "atlas_tile": "create_gearshift_running",
+    "ticks_per_frame": 2,
+    "frames": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  {
+    "flipbook_texture": "textures/blocks/create_hand_crank_end_running",
+    "atlas_tile": "create_hand_crank_end_running",
+    "ticks_per_frame": 2,
+    "frames": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  {
+    "flipbook_texture": "textures/blocks/create_hand_crank_side_running",
+    "atlas_tile": "create_hand_crank_side_running",
+    "ticks_per_frame": 2,
+    "frames": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  {
+    "flipbook_texture": "textures/blocks/create_large_cogwheel_running",
+    "atlas_tile": "create_large_cogwheel_running",
+    "ticks_per_frame": 2,
+    "frames": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  {
+    "flipbook_texture": "textures/blocks/create_large_water_wheel_end_running",
+    "atlas_tile": "create_large_water_wheel_end_running",
+    "ticks_per_frame": 2,
+    "frames": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  {
+    "flipbook_texture": "textures/blocks/create_large_water_wheel_side_running",
+    "atlas_tile": "create_large_water_wheel_side_running",
+    "ticks_per_frame": 2,
+    "frames": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  {
+    "flipbook_texture": "textures/blocks/create_mechanical_drill_front_running",
+    "atlas_tile": "create_mechanical_drill_front_running",
+    "ticks_per_frame": 2,
+    "frames": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  {
+    "flipbook_texture": "textures/blocks/create_mechanical_drill_side_running",
+    "atlas_tile": "create_mechanical_drill_side_running",
+    "ticks_per_frame": 2,
+    "frames": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  {
+    "flipbook_texture": "textures/blocks/create_mechanical_mixer_running",
+    "atlas_tile": "create_mechanical_mixer_running",
+    "ticks_per_frame": 2,
+    "frames": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  {
+    "flipbook_texture": "textures/blocks/create_mechanical_press_running",
+    "atlas_tile": "create_mechanical_press_running",
+    "ticks_per_frame": 2,
+    "frames": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  {
+    "flipbook_texture": "textures/blocks/create_mechanical_pump_front_running",
+    "atlas_tile": "create_mechanical_pump_front_running",
+    "ticks_per_frame": 2,
+    "frames": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  {
+    "flipbook_texture": "textures/blocks/create_mechanical_pump_side_running",
+    "atlas_tile": "create_mechanical_pump_side_running",
+    "ticks_per_frame": 2,
+    "frames": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  {
+    "flipbook_texture": "textures/blocks/create_mechanical_saw_front_running",
+    "atlas_tile": "create_mechanical_saw_front_running",
+    "ticks_per_frame": 2,
+    "frames": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  {
+    "flipbook_texture": "textures/blocks/create_mechanical_saw_side_running",
+    "atlas_tile": "create_mechanical_saw_side_running",
+    "ticks_per_frame": 2,
+    "frames": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  {
+    "flipbook_texture": "textures/blocks/create_millstone_running",
+    "atlas_tile": "create_millstone_running",
+    "ticks_per_frame": 2,
+    "frames": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  {
+    "flipbook_texture": "textures/blocks/create_shaft_end_running",
+    "atlas_tile": "create_shaft_end_running",
+    "ticks_per_frame": 2,
+    "frames": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  {
+    "flipbook_texture": "textures/blocks/create_shaft_side_running",
+    "atlas_tile": "create_shaft_side_running",
+    "ticks_per_frame": 2,
+    "frames": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  {
+    "flipbook_texture": "textures/blocks/create_water_wheel_end_running",
+    "atlas_tile": "create_water_wheel_end_running",
+    "ticks_per_frame": 2,
+    "frames": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  {
+    "flipbook_texture": "textures/blocks/create_water_wheel_side_running",
+    "atlas_tile": "create_water_wheel_side_running",
+    "ticks_per_frame": 2,
+    "frames": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  {
+    "flipbook_texture": "textures/blocks/create_windmill_bearing_end_running",
+    "atlas_tile": "create_windmill_bearing_end_running",
+    "ticks_per_frame": 2,
+    "frames": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  {
+    "flipbook_texture": "textures/blocks/create_windmill_bearing_side_running",
+    "atlas_tile": "create_windmill_bearing_side_running",
+    "ticks_per_frame": 2,
+    "frames": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  }
+]

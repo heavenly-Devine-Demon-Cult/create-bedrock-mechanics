@@ -1,0 +1,31 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "create:crafting_blaze_burner"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "pattern": [
+      " S ",
+      "SNS",
+      " S "
+    ],
+    "key": {
+      "S": {
+        "item": "create:iron_sheet"
+      },
+      "N": {
+        "item": "minecraft:netherrack"
+      }
+    },
+    "unlock": {
+      "context": "AlwaysUnlocked"
+    },
+    "result": {
+      "item": "create:blaze_burner",
+      "count": 1
+    }
+  }
+}

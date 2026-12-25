@@ -1,0 +1,93 @@
+{
+  "format_version": "1.21.80",
+  "minecraft:block": {
+    "description": {
+      "identifier": "create:hand_crank",
+      "menu_category": {
+        "category": "construction"
+      },
+      "states": {
+        "create:axis": {
+          "values": [
+            1,
+            0,
+            2
+          ]
+        },
+        "create:running": {
+          "values": [
+            0,
+            1
+          ]
+        }
+      }
+    },
+    "components": {
+      "minecraft:display_name": "Hand Crank",
+      "minecraft:destructible_by_mining": {
+        "seconds_to_destroy": 1.5
+      },
+      "minecraft:destructible_by_explosion": {
+        "explosion_resistance": 3.0
+      },
+      "minecraft:map_color": "#9a7a54",
+      "minecraft:custom_components": [
+        "create:kinetic"
+      ],
+      "minecraft:geometry": "geometry.create.cube_axis_y",
+      "minecraft:material_instances": {
+        "end": {
+          "texture": "create_hand_crank_end",
+          "render_method": "opaque",
+          "ambient_occlusion": true
+        },
+        "side": {
+          "texture": "create_hand_crank_side",
+          "render_method": "opaque",
+          "ambient_occlusion": true
+        },
+        "*": {
+          "texture": "create_hand_crank_side",
+          "render_method": "opaque",
+          "ambient_occlusion": true
+        }
+      }
+    },
+    "permutations": [
+      {
+        "condition": "q.block_state('create:axis') == 0",
+        "components": {
+          "minecraft:geometry": "geometry.create.cube_axis_x"
+        }
+      },
+      {
+        "condition": "q.block_state('create:axis') == 2",
+        "components": {
+          "minecraft:geometry": "geometry.create.cube_axis_z"
+        }
+      },
+      {
+        "condition": "q.block_state('create:running') == 1",
+        "components": {
+          "minecraft:material_instances": {
+            "end": {
+              "texture": "create_hand_crank_end_running",
+              "render_method": "opaque",
+              "ambient_occlusion": true
+            },
+            "side": {
+              "texture": "create_hand_crank_side_running",
+              "render_method": "opaque",
+              "ambient_occlusion": true
+            },
+            "*": {
+              "texture": "create_hand_crank_side_running",
+              "render_method": "opaque",
+              "ambient_occlusion": true
+            }
+          }
+        }
+      }
+    ]
+  }
+}

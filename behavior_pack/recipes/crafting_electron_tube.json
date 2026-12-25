@@ -1,0 +1,33 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "create:crafting_electron_tube"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "pattern": [
+      " R ",
+      "SIS"
+    ],
+    "key": {
+      "R": {
+        "item": "minecraft:redstone"
+      },
+      "S": {
+        "item": "create:iron_sheet"
+      },
+      "I": {
+        "item": "minecraft:glass"
+      }
+    },
+    "unlock": {
+      "context": "AlwaysUnlocked"
+    },
+    "result": {
+      "item": "create:electron_tube",
+      "count": 2
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "create:crafting_sail"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "pattern": [
+      "WS",
+      "SA"
+    ],
+    "key": {
+      "W": {
+        "tag": "minecraft:wool"
+      },
+      "S": {
+        "item": "minecraft:stick"
+      },
+      "A": {
+        "item": "create:andesite_alloy"
+      }
+    },
+    "unlock": {
+      "context": "AlwaysUnlocked"
+    },
+    "result": {
+      "item": "create:sail",
+      "count": 2
+    }
+  }
+}

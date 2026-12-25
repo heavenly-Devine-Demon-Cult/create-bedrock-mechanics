@@ -1,0 +1,12 @@
+{
+  "name": "create-bedrock-mechanics",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Original recreation of Create-style kinetic engineering for Minecraft Bedrock Edition. Test harness only; the add-on itself lives in behavior_pack/ and resource_pack/.",
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "validate": "python3 tools/validate.py",
+    "build": "python3 tools/build.py"
+  }
+}

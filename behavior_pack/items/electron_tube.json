@@ -1,0 +1,22 @@
+{
+  "format_version": "1.21.80",
+  "minecraft:item": {
+    "description": {
+      "identifier": "create:electron_tube",
+      "menu_category": {
+        "category": "items"
+      }
+    },
+    "components": {
+      "minecraft:display_name": {
+        "value": "Electron Tube"
+      },
+      "minecraft:icon": {
+        "textures": {
+          "default": "create_electron_tube"
+        }
+      },
+      "minecraft:max_stack_size": 64
+    }
+  }
+}

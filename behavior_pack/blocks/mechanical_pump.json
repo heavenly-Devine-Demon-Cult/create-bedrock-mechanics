@@ -1,0 +1,114 @@
+{
+  "format_version": "1.21.80",
+  "minecraft:block": {
+    "description": {
+      "identifier": "create:mechanical_pump",
+      "menu_category": {
+        "category": "construction"
+      },
+      "states": {
+        "create:facing": {
+          "values": [
+            2,
+            0,
+            1,
+            3,
+            4,
+            5
+          ]
+        },
+        "create:running": {
+          "values": [
+            0,
+            1
+          ]
+        }
+      }
+    },
+    "components": {
+      "minecraft:display_name": "Mechanical Pump",
+      "minecraft:destructible_by_mining": {
+        "seconds_to_destroy": 2.5
+      },
+      "minecraft:destructible_by_explosion": {
+        "explosion_resistance": 4.0
+      },
+      "minecraft:map_color": "#a5765a",
+      "minecraft:custom_components": [
+        "create:machine"
+      ],
+      "minecraft:geometry": "geometry.create.cube_facing_north",
+      "minecraft:material_instances": {
+        "front": {
+          "texture": "create_mechanical_pump_front",
+          "render_method": "opaque",
+          "ambient_occlusion": true
+        },
+        "side": {
+          "texture": "create_mechanical_pump_side",
+          "render_method": "opaque",
+          "ambient_occlusion": true
+        },
+        "*": {
+          "texture": "create_mechanical_pump_side",
+          "render_method": "opaque",
+          "ambient_occlusion": true
+        }
+      }
+    },
+    "permutations": [
+      {
+        "condition": "q.block_state('create:facing') == 0",
+        "components": {
+          "minecraft:geometry": "geometry.create.cube_facing_down"
+        }
+      },
+      {
+        "condition": "q.block_state('create:facing') == 1",
+        "components": {
+          "minecraft:geometry": "geometry.create.cube_facing_up"
+        }
+      },
+      {
+        "condition": "q.block_state('create:facing') == 3",
+        "components": {
+          "minecraft:geometry": "geometry.create.cube_facing_south"
+        }
+      },
+      {
+        "condition": "q.block_state('create:facing') == 4",
+        "components": {
+          "minecraft:geometry": "geometry.create.cube_facing_west"
+        }
+      },
+      {
+        "condition": "q.block_state('create:facing') == 5",
+        "components": {
+          "minecraft:geometry": "geometry.create.cube_facing_east"
+        }
+      },
+      {
+        "condition": "q.block_state('create:running') == 1",
+        "components": {
+          "minecraft:material_instances": {
+            "front": {
+              "texture": "create_mechanical_pump_front_running",
+              "render_method": "opaque",
+              "ambient_occlusion": true
+            },
+            "side": {
+              "texture": "create_mechanical_pump_side_running",
+              "render_method": "opaque",
+              "ambient_occlusion": true
+            },
+            "*": {
+              "texture": "create_mechanical_pump_side_running",
+              "render_method": "opaque",
+              "ambient_occlusion": true
+            }
+          }
+        }
+      }
+    ]
+  }
+}

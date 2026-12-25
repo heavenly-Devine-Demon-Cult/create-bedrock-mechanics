@@ -1,0 +1,29 @@
+{
+  "format_version": "1.21.80",
+  "minecraft:block": {
+    "description": {
+      "identifier": "create:sail",
+      "menu_category": {
+        "category": "construction"
+      }
+    },
+    "components": {
+      "minecraft:display_name": "Sail",
+      "minecraft:destructible_by_mining": {
+        "seconds_to_destroy": 1.0
+      },
+      "minecraft:destructible_by_explosion": {
+        "explosion_resistance": 1.5
+      },
+      "minecraft:map_color": "#e6e0cc",
+      "minecraft:geometry": "geometry.create.cube_all",
+      "minecraft:material_instances": {
+        "*": {
+          "texture": "create_sail",
+          "render_method": "opaque",
+          "ambient_occlusion": true
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,251 @@
+{
+  "resource_pack_name": "create_bedrock",
+  "texture_name": "atlas.terrain",
+  "padding": 8,
+  "num_mip_levels": 4,
+  "texture_data": {
+    "create_andesite_casing": {
+      "textures": "textures/blocks/create_andesite_casing"
+    },
+    "create_andesite_funnel": {
+      "textures": "textures/blocks/create_andesite_funnel"
+    },
+    "create_andesite_funnel_front": {
+      "textures": "textures/blocks/create_andesite_funnel_front"
+    },
+    "create_basin": {
+      "textures": "textures/blocks/create_basin"
+    },
+    "create_blaze_burner": {
+      "textures": "textures/blocks/create_blaze_burner"
+    },
+    "create_blaze_burner_lit": {
+      "textures": "textures/blocks/create_blaze_burner_lit"
+    },
+    "create_brass_block": {
+      "textures": "textures/blocks/create_brass_block"
+    },
+    "create_brass_casing": {
+      "textures": "textures/blocks/create_brass_casing"
+    },
+    "create_chute": {
+      "textures": "textures/blocks/create_chute"
+    },
+    "create_clutch": {
+      "textures": "textures/blocks/create_clutch"
+    },
+    "create_clutch_running": {
+      "textures": "textures/blocks/create_clutch_running"
+    },
+    "create_cogwheel": {
+      "textures": "textures/blocks/create_cogwheel"
+    },
+    "create_cogwheel_running": {
+      "textures": "textures/blocks/create_cogwheel_running"
+    },
+    "create_copper_casing": {
+      "textures": "textures/blocks/create_copper_casing"
+    },
+    "create_creative_motor_end": {
+      "textures": "textures/blocks/create_creative_motor_end"
+    },
+    "create_creative_motor_end_running": {
+      "textures": "textures/blocks/create_creative_motor_end_running"
+    },
+    "create_creative_motor_side": {
+      "textures": "textures/blocks/create_creative_motor_side"
+    },
+    "create_creative_motor_side_running": {
+      "textures": "textures/blocks/create_creative_motor_side_running"
+    },
+    "create_crushing_wheels_end": {
+      "textures": "textures/blocks/create_crushing_wheels_end"
+    },
+    "create_crushing_wheels_end_running": {
+      "textures": "textures/blocks/create_crushing_wheels_end_running"
+    },
+    "create_crushing_wheels_side": {
+      "textures": "textures/blocks/create_crushing_wheels_side"
+    },
+    "create_crushing_wheels_side_running": {
+      "textures": "textures/blocks/create_crushing_wheels_side_running"
+    },
+    "create_deepslate_zinc_ore": {
+      "textures": "textures/blocks/create_deepslate_zinc_ore"
+    },
+    "create_deployer_front": {
+      "textures": "textures/blocks/create_deployer_front"
+    },
+    "create_deployer_front_running": {
+      "textures": "textures/blocks/create_deployer_front_running"
+    },
+    "create_deployer_side": {
+      "textures": "textures/blocks/create_deployer_side"
+    },
+    "create_deployer_side_running": {
+      "textures": "textures/blocks/create_deployer_side_running"
+    },
+    "create_depot": {
+      "textures": "textures/blocks/create_depot"
+    },
+    "create_encased_chain_drive": {
+      "textures": "textures/blocks/create_encased_chain_drive"
+    },
+    "create_encased_chain_drive_running": {
+      "textures": "textures/blocks/create_encased_chain_drive_running"
+    },
+    "create_encased_fan_front": {
+      "textures": "textures/blocks/create_encased_fan_front"
+    },
+    "create_encased_fan_front_running": {
+      "textures": "textures/blocks/create_encased_fan_front_running"
+    },
+    "create_encased_fan_side": {
+      "textures": "textures/blocks/create_encased_fan_side"
+    },
+    "create_encased_fan_side_running": {
+      "textures": "textures/blocks/create_encased_fan_side_running"
+    },
+    "create_gearbox": {
+      "textures": "textures/blocks/create_gearbox"
+    },
+    "create_gearbox_running": {
+      "textures": "textures/blocks/create_gearbox_running"
+    },
+    "create_gearshift": {
+      "textures": "textures/blocks/create_gearshift"
+    },
+    "create_gearshift_running": {
+      "textures": "textures/blocks/create_gearshift_running"
+    },
+    "create_hand_crank_end": {
+      "textures": "textures/blocks/create_hand_crank_end"
+    },
+    "create_hand_crank_end_running": {
+      "textures": "textures/blocks/create_hand_crank_end_running"
+    },
+    "create_hand_crank_side": {
+      "textures": "textures/blocks/create_hand_crank_side"
+    },
+    "create_hand_crank_side_running": {
+      "textures": "textures/blocks/create_hand_crank_side_running"
+    },
+    "create_large_cogwheel": {
+      "textures": "textures/blocks/create_large_cogwheel"
+    },
+    "create_large_cogwheel_running": {
+      "textures": "textures/blocks/create_large_cogwheel_running"
+    },
+    "create_large_water_wheel_end": {
+      "textures": "textures/blocks/create_large_water_wheel_end"
+    },
+    "create_large_water_wheel_end_running": {
+      "textures": "textures/blocks/create_large_water_wheel_end_running"
+    },
+    "create_large_water_wheel_side": {
+      "textures": "textures/blocks/create_large_water_wheel_side"
+    },
+    "create_large_water_wheel_side_running": {
+      "textures": "textures/blocks/create_large_water_wheel_side_running"
+    },
+    "create_mechanical_drill_front": {
+      "textures": "textures/blocks/create_mechanical_drill_front"
+    },
+    "create_mechanical_drill_front_running": {
+      "textures": "textures/blocks/create_mechanical_drill_front_running"
+    },
+    "create_mechanical_drill_side": {
+      "textures": "textures/blocks/create_mechanical_drill_side"
+    },
+    "create_mechanical_drill_side_running": {
+      "textures": "textures/blocks/create_mechanical_drill_side_running"
+    },
+    "create_mechanical_mixer": {
+      "textures": "textures/blocks/create_mechanical_mixer"
+    },
+    "create_mechanical_mixer_running": {
+      "textures": "textures/blocks/create_mechanical_mixer_running"
+    },
+    "create_mechanical_press": {
+      "textures": "textures/blocks/create_mechanical_press"
+    },
+    "create_mechanical_press_running": {
+      "textures": "textures/blocks/create_mechanical_press_running"
+    },
+    "create_mechanical_pump_front": {
+      "textures": "textures/blocks/create_mechanical_pump_front"
+    },
+    "create_mechanical_pump_front_running": {
+      "textures": "textures/blocks/create_mechanical_pump_front_running"
+    },
+    "create_mechanical_pump_side": {
+      "textures": "textures/blocks/create_mechanical_pump_side"
+    },
+    "create_mechanical_pump_side_running": {
+      "textures": "textures/blocks/create_mechanical_pump_side_running"
+    },
+    "create_mechanical_saw_front": {
+      "textures": "textures/blocks/create_mechanical_saw_front"
+    },
+    "create_mechanical_saw_front_running": {
+      "textures": "textures/blocks/create_mechanical_saw_front_running"
+    },
+    "create_mechanical_saw_side": {
+      "textures": "textures/blocks/create_mechanical_saw_side"
+    },
+    "create_mechanical_saw_side_running": {
+      "textures": "textures/blocks/create_mechanical_saw_side_running"
+    },
+    "create_millstone": {
+      "textures": "textures/blocks/create_millstone"
+    },
+    "create_millstone_running": {
+      "textures": "textures/blocks/create_millstone_running"
+    },
+    "create_sail": {
+      "textures": "textures/blocks/create_sail"
+    },
+    "create_shaft_end": {
+      "textures": "textures/blocks/create_shaft_end"
+    },
+    "create_shaft_end_running": {
+      "textures": "textures/blocks/create_shaft_end_running"
+    },
+    "create_shaft_side": {
+      "textures": "textures/blocks/create_shaft_side"
+    },
+    "create_shaft_side_running": {
+      "textures": "textures/blocks/create_shaft_side_running"
+    },
+    "create_water_wheel_end": {
+      "textures": "textures/blocks/create_water_wheel_end"
+    },
+    "create_water_wheel_end_running": {
+      "textures": "textures/blocks/create_water_wheel_end_running"
+    },
+    "create_water_wheel_side": {
+      "textures": "textures/blocks/create_water_wheel_side"
+    },
+    "create_water_wheel_side_running": {
+      "textures": "textures/blocks/create_water_wheel_side_running"
+    },
+    "create_windmill_bearing_end": {
+      "textures": "textures/blocks/create_windmill_bearing_end"
+    },
+    "create_windmill_bearing_end_running": {
+      "textures": "textures/blocks/create_windmill_bearing_end_running"
+    },
+    "create_windmill_bearing_side": {
+      "textures": "textures/blocks/create_windmill_bearing_side"
+    },
+    "create_windmill_bearing_side_running": {
+      "textures": "textures/blocks/create_windmill_bearing_side_running"
+    },
+    "create_zinc_block": {
+      "textures": "textures/blocks/create_zinc_block"
+    },
+    "create_zinc_ore": {
+      "textures": "textures/blocks/create_zinc_ore"
+    }
+  }
+}

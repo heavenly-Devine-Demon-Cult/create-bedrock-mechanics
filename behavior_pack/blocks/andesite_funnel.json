@@ -1,0 +1,86 @@
+{
+  "format_version": "1.21.80",
+  "minecraft:block": {
+    "description": {
+      "identifier": "create:andesite_funnel",
+      "menu_category": {
+        "category": "construction"
+      },
+      "states": {
+        "create:facing": {
+          "values": [
+            2,
+            0,
+            1,
+            3,
+            4,
+            5
+          ]
+        }
+      }
+    },
+    "components": {
+      "minecraft:display_name": "Andesite Funnel",
+      "minecraft:destructible_by_mining": {
+        "seconds_to_destroy": 1.5
+      },
+      "minecraft:destructible_by_explosion": {
+        "explosion_resistance": 3.0
+      },
+      "minecraft:map_color": "#8b8d8d",
+      "minecraft:custom_components": [
+        "create:storage"
+      ],
+      "minecraft:geometry": "geometry.create.cube_facing_north",
+      "minecraft:material_instances": {
+        "front": {
+          "texture": "create_andesite_funnel_front",
+          "render_method": "opaque",
+          "ambient_occlusion": true
+        },
+        "side": {
+          "texture": "create_andesite_funnel",
+          "render_method": "opaque",
+          "ambient_occlusion": true
+        },
+        "*": {
+          "texture": "create_andesite_funnel",
+          "render_method": "opaque",
+          "ambient_occlusion": true
+        }
+      }
+    },
+    "permutations": [
+      {
+        "condition": "q.block_state('create:facing') == 0",
+        "components": {
+          "minecraft:geometry": "geometry.create.cube_facing_down"
+        }
+      },
+      {
+        "condition": "q.block_state('create:facing') == 1",
+        "components": {
+          "minecraft:geometry": "geometry.create.cube_facing_up"
+        }
+      },
+      {
+        "condition": "q.block_state('create:facing') == 3",
+        "components": {
+          "minecraft:geometry": "geometry.create.cube_facing_south"
+        }
+      },
+      {
+        "condition": "q.block_state('create:facing') == 4",
+        "components": {
+          "minecraft:geometry": "geometry.create.cube_facing_west"
+        }
+      },
+      {
+        "condition": "q.block_state('create:facing') == 5",
+        "components": {
+          "minecraft:geometry": "geometry.create.cube_facing_east"
+        }
+      }
+    ]
+  }
+}

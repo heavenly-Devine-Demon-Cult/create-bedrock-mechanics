@@ -1,0 +1,63 @@
+{
+  "resource_pack_name": "create_bedrock",
+  "texture_name": "atlas.items",
+  "texture_data": {
+    "create_andesite_alloy": {
+      "textures": "textures/items/create_andesite_alloy"
+    },
+    "create_brass_hand": {
+      "textures": "textures/items/create_brass_hand"
+    },
+    "create_brass_ingot": {
+      "textures": "textures/items/create_brass_ingot"
+    },
+    "create_brass_nugget": {
+      "textures": "textures/items/create_brass_nugget"
+    },
+    "create_brass_sheet": {
+      "textures": "textures/items/create_brass_sheet"
+    },
+    "create_copper_sheet": {
+      "textures": "textures/items/create_copper_sheet"
+    },
+    "create_crushed_raw_zinc": {
+      "textures": "textures/items/create_crushed_raw_zinc"
+    },
+    "create_dough": {
+      "textures": "textures/items/create_dough"
+    },
+    "create_electron_tube": {
+      "textures": "textures/items/create_electron_tube"
+    },
+    "create_goggles": {
+      "textures": "textures/items/create_goggles"
+    },
+    "create_golden_sheet": {
+      "textures": "textures/items/create_golden_sheet"
+    },
+    "create_iron_sheet": {
+      "textures": "textures/items/create_iron_sheet"
+    },
+    "create_propeller": {
+      "textures": "textures/items/create_propeller"
+    },
+    "create_raw_zinc": {
+      "textures": "textures/items/create_raw_zinc"
+    },
+    "create_wheat_flour": {
+      "textures": "textures/items/create_wheat_flour"
+    },
+    "create_whisk": {
+      "textures": "textures/items/create_whisk"
+    },
+    "create_wrench": {
+      "textures": "textures/items/create_wrench"
+    },
+    "create_zinc_ingot": {
+      "textures": "textures/items/create_zinc_ingot"
+    },
+    "create_zinc_nugget": {
+      "textures": "textures/items/create_zinc_nugget"
+    }
+  }
+}

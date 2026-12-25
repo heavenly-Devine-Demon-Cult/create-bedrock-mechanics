@@ -1,0 +1,67 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Create: Bedrock Mechanics (Behavior)",
+    "description": "Kinetic networks, stress, processing machines and logistics in an original Bedrock Edition recreation. Not affiliated with the Create team.",
+    "uuid": "f7036a23-41ff-48ea-8e34-8f25e44db69f",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      90
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "description": "Blocks, items, recipes, worldgen and loot",
+      "uuid": "22577dcd-e937-4ed9-8c02-c515cfc3cba8",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "type": "script",
+      "language": "javascript",
+      "description": "Kinetic engine and machine logic",
+      "uuid": "f0d72747-6685-42b5-9c67-66792406a5a1",
+      "version": [
+        1,
+        0,
+        0
+      ],
+      "entry": "scripts/main.js"
+    }
+  ],
+  "dependencies": [
+    {
+      "module_name": "@minecraft/server",
+      "version": "2.0.0"
+    },
+    {
+      "module_name": "@minecraft/server-ui",
+      "version": "2.0.0"
+    },
+    {
+      "uuid": "74d3d1c4-a10e-48cf-bdd9-8ea101ef3d9b",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "metadata": {
+    "authors": [
+      "Create: Bedrock Mechanics contributors"
+    ],
+    "license": "MIT",
+    "product_type": "addon"
+  }
+}

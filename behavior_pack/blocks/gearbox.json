@@ -1,0 +1,54 @@
+{
+  "format_version": "1.21.80",
+  "minecraft:block": {
+    "description": {
+      "identifier": "create:gearbox",
+      "menu_category": {
+        "category": "construction"
+      },
+      "states": {
+        "create:running": {
+          "values": [
+            0,
+            1
+          ]
+        }
+      }
+    },
+    "components": {
+      "minecraft:display_name": "Gearbox",
+      "minecraft:destructible_by_mining": {
+        "seconds_to_destroy": 2.0
+      },
+      "minecraft:destructible_by_explosion": {
+        "explosion_resistance": 3.0
+      },
+      "minecraft:map_color": "#8d8f8f",
+      "minecraft:custom_components": [
+        "create:kinetic"
+      ],
+      "minecraft:geometry": "geometry.create.cube_all",
+      "minecraft:material_instances": {
+        "*": {
+          "texture": "create_gearbox",
+          "render_method": "opaque",
+          "ambient_occlusion": true
+        }
+      }
+    },
+    "permutations": [
+      {
+        "condition": "q.block_state('create:running') == 1",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "create_gearbox_running",
+              "render_method": "opaque",
+              "ambient_occlusion": true
+            }
+          }
+        }
+      }
+    ]
+  }
+}

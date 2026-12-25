@@ -1,0 +1,31 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "create:crafting_brass_hand"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "pattern": [
+      " A ",
+      "BBB",
+      " B "
+    ],
+    "key": {
+      "A": {
+        "item": "create:andesite_alloy"
+      },
+      "B": {
+        "item": "create:brass_sheet"
+      }
+    },
+    "unlock": {
+      "context": "AlwaysUnlocked"
+    },
+    "result": {
+      "item": "create:brass_hand",
+      "count": 1
+    }
+  }
+}

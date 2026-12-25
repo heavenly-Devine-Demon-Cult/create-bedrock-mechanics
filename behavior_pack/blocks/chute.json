@@ -1,0 +1,32 @@
+{
+  "format_version": "1.21.80",
+  "minecraft:block": {
+    "description": {
+      "identifier": "create:chute",
+      "menu_category": {
+        "category": "construction"
+      }
+    },
+    "components": {
+      "minecraft:display_name": "Chute",
+      "minecraft:destructible_by_mining": {
+        "seconds_to_destroy": 2.0
+      },
+      "minecraft:destructible_by_explosion": {
+        "explosion_resistance": 3.0
+      },
+      "minecraft:map_color": "#b0b4ba",
+      "minecraft:custom_components": [
+        "create:storage"
+      ],
+      "minecraft:geometry": "geometry.create.cube_all",
+      "minecraft:material_instances": {
+        "*": {
+          "texture": "create_chute",
+          "render_method": "opaque",
+          "ambient_occlusion": true
+        }
+      }
+    }
+  }
+}

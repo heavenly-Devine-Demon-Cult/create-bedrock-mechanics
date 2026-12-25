@@ -1,0 +1,22 @@
+{
+  "format_version": "1.21.80",
+  "minecraft:item": {
+    "description": {
+      "identifier": "create:iron_sheet",
+      "menu_category": {
+        "category": "items"
+      }
+    },
+    "components": {
+      "minecraft:display_name": {
+        "value": "Iron Sheet"
+      },
+      "minecraft:icon": {
+        "textures": {
+          "default": "create_iron_sheet"
+        }
+      },
+      "minecraft:max_stack_size": 64
+    }
+  }
+}
