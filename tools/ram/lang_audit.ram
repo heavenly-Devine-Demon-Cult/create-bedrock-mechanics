@@ -1,0 +1,124 @@
+// Audit localization coverage from RAM.
+// Cross-checks the block/item identifiers in behavior_pack/scripts/config.js
+// against resource_pack/texts/en_US.lang and languages.json.
+//
+// Run from the repo root:
+//   ram run tools/ram/lang_audit.ram .
+
+import "lib/pack.ram" as pack
+
+fn has_key(keys: [Str], key: Str) -> Bool {
+    return index_of(keys, key) >= 0
+}
+
+fn count_missing(keys: [Str], id: Str, prefix: Str, suffix: Str, label: Str) -> Int {
+    let key = prefix + id + suffix
+    if has_key(keys, key) {
+        return 0
+    }
+    println("  MISSING ", key, " (", label, ")")
+    return 1
+}
+
+fn main() -> Int {
+    let cli = args()
+    let root = if len(cli) > 0 { cli[0] } else { "." }
+    let config_path = root + "/behavior_pack/scripts/config.js"
+    let lang_path = root + "/resource_pack/texts/en_US.lang"
+    let manifest_path = root + "/resource_pack/texts/languages.json"
+
+    if !file_exists(config_path) || !file_exists(lang_path) || !file_exists(manifest_path) {
+        println("FAIL required pack files are missing under ", root)
+        return 1
+    }
+
+    let config = pack.config_lines(root)
+    let blocks = pack.ids_in_map(config, "export const B = {")
+    let items = pack.ids_in_map(config, "export const I = {")
+    let lines = read_lines(lang_path)
+
+    println("RAM language audit (", lang_path, ")")
+    let mut failures = 0
+    if len(blocks) != 34 {
+        println("  FAIL block count in config.js: got ", len(blocks), ", expected 34")
+        failures += 1
+    }
+    if len(items) != 19 {
+        println("  FAIL item count in config.js: got ", len(items), ", expected 19")
+        failures += 1
+    }
+
+    let mut keys: [Str] = []
+    let mut bad_lines = 0
+    let mut duplicates = 0
+    let mut empty_values = 0
+    let mut line_no = 0
+    for line in lines {
+        line_no += 1
+        let t = trim(line)
+        if len(t) > 0 && !starts_with(t, "#") {
+            let eq = index_of(t, "=")
+            if eq < 0 {
+                bad_lines += 1
+            } else {
+                let key = trim(t[0..eq])
+                let value_start = eq + 1
+                let value = trim(t[value_start..len(t)])
+                if len(key) == 0 {
+                    bad_lines += 1
+                }
+                if len(value) == 0 {
+                    empty_values += 1
+                }
+                if has_key(keys, key) {
+                    duplicates += 1
+                } else {
+                    push(keys, key)
+                }
+            }
+        }
+    }
+
+    for id in blocks {
+        failures += count_missing(keys, id, "tile.", ".name", "block")
+        failures += count_missing(keys, id, "tile.", "", "block short")
+    }
+    for id in items {
+        failures += count_missing(keys, id, "item.", ".name", "item")
+        failures += count_missing(keys, id, "item.", "", "item short")
+    }
+    failures += count_missing(keys, "pack.name", "", "", "pack")
+    failures += count_missing(keys, "pack.description", "", "", "pack")
+
+    if len(keys) != 108 {
+        println("  FAIL language key count: got ", len(keys), ", expected 108")
+        failures += 1
+    }
+    if bad_lines > 0 {
+        println("  FAIL malformed .lang lines: ", bad_lines)
+        failures += 1
+    }
+    if duplicates > 0 {
+        println("  FAIL duplicate .lang keys: ", duplicates)
+        failures += 1
+    }
+    if empty_values > 0 {
+        println("  FAIL empty .lang values: ", empty_values)
+        failures += 1
+    }
+    let manifest = read_file(manifest_path)
+    if !contains(manifest, "\"en_US\"") {
+        println("  FAIL languages.json does not list en_US")
+        failures += 1
+    }
+
+    println("blocks: ", len(blocks), ", items: ", len(items), ", lang keys: ", len(keys))
+    if failures > 0 {
+        println("FAILED: ", failures, " language check(s) failed")
+        return 1
+    }
+    println("OK: language audit passed")
+    return 0
+}
+
+exit(main())

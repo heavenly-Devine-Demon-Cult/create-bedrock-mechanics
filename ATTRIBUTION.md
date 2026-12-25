@@ -65,3 +65,9 @@ Copyright (c) 2026 Create: Bedrock Mechanics contributors
   time to generate textures; Pillow is not bundled in the add-on.
 - Node.js 22's built-in test runner is used for the test harness; no runtime
   dependencies are bundled in the `.mcaddon`.
+- **RAM language tooling:** the optional repository audits under `tools/ram/`
+  are written in **RAM**, a Sanskrit-rooted programming language created by the
+  owner of this project (<https://github.com/heavenly-Devine-Demon-Cult/Ram>,
+  MIT License). The `.ram` audit programs were written from scratch for this
+  repository; the RAM compiler itself is not bundled and is not required to
+  install, validate or build the add-on. No RAM compiler source is included.

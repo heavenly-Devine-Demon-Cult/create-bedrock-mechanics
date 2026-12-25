@@ -152,8 +152,10 @@ dist/                     Built importable add-on (Create-Bedrock-1.0.0.mcaddon)
 docs/texture_preview/     Contact-sheet previews of generated textures
 tools/art.py              Procedural pixel-art generator (Pillow)
 tools/generate_assets.py  Generates blocks/items/recipes/textures/models/lang/manifests
-tools/validate.py         Static validator (stdlib Python only)
+tools/validate.py         Static validator (stdlib Python only; runs RAM audits if available)
 tools/build.py            Validation + .mcaddon packaging + archive verification
+tools/ram/                Repository audits written in RAM (author's own language;
+                          optional at build time, see tools/ram/README.md)
 tests/                    Node test harness: mock Bedrock API + 5 test suites (89 tests)
 node_modules/@minecraft/  Tiny local shims that route tests to the mock API
 ```
@@ -163,6 +165,9 @@ node_modules/@minecraft/  Tiny local shims that route tests to the mock API
 ```bash
 # Static validation (Python 3, no dependencies)
 python3 tools/validate.py
+
+# Optional RAM-language audits (needs the separate RAM compiler; see tools/ram/README.md)
+RAM_BIN=/path/to/ram tools/ram/run_checks.sh
 
 # Automated tests (Node.js 22+; no npm install needed)
 npm test            # or: node --test tests/*.test.mjs
@@ -191,4 +196,6 @@ This covers logic, not the rendering or input layer of the game.
   untested, including the in-game testing gap.
 - [ATTRIBUTION.md](ATTRIBUTION.md) — credit to the Create team, license notes
   and how assets were produced.
+- [tools/ram/README.md](tools/ram/README.md) — RAM-language repository audits
+  and how to run them with the author's own RAM compiler.
 - [LICENSE](LICENSE) — MIT license for this project's code and generated assets.

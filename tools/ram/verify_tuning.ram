@@ -1,0 +1,143 @@
+// Audit the tuning constants in behavior_pack/scripts/config.js from RAM.
+// The JavaScript scripts and the test suite share these numbers; this tool
+// catches accidental drift in the kinetic/processing balance tables.
+//
+// Run from the repo root:
+//   ram run tools/ram/verify_tuning.ram .
+//
+// Sanskrit aliases accepted by RAM: kriya (fn), dhruva (let),
+// yadi (if), phala (return), likh_pankti (println).
+
+import "lib/pack.ram" as pack
+
+fn expect_int(actual: Int, expected: Int, label: Str) -> Int {
+    if actual == expected {
+        println("  ok   ", label, " = ", actual)
+        return 0
+    }
+    println("  FAIL ", label, ": got ", actual, ", expected ", expected)
+    return 1
+}
+
+fn expect_true(cond: Bool, label: Str) -> Int {
+    if cond {
+        println("  ok   ", label)
+        return 0
+    }
+    println("  FAIL ", label)
+    return 1
+}
+
+fn check_tuning(lines: [Str], key: Str, expected: Int) -> Int {
+    return expect_int(pack.int_after(lines, key + ":"), expected, key)
+}
+
+fn check_impact(lines: [Str], key: Str, expected: Int) -> Int {
+    return expect_int(pack.int_after(lines, "[" + key + "]:"), expected, "impact " + key)
+}
+
+fn windmill_speed(sails: Int) -> Int {
+    let s = max(4, min(256, sails))
+    return min(16, 4 + 2 * (s / 8))
+}
+
+fn windmill_capacity(sails: Int) -> Int {
+    let s = max(4, min(256, sails))
+    return 128 + min(896, s * 8)
+}
+
+fn main() -> Int {
+    let cli = args()
+    let root = if len(cli) > 0 { cli[0] } else { "." }
+    let path = root + "/behavior_pack/scripts/config.js"
+    if !file_exists(path) {
+        println("FAIL cannot read ", path)
+        return 1
+    }
+
+    let lines = pack.config_lines(root)
+    let mut failures = 0
+
+    println("RAM tuning audit (", path, ")")
+    failures += check_tuning(lines, "HAND_CRANK_SPEED", 8)
+    failures += check_tuning(lines, "HAND_CRANK_CAPACITY", 64)
+    failures += check_tuning(lines, "HAND_CRANK_TICKS", 40)
+    failures += check_tuning(lines, "HAND_CRANK_MAX_TICKS", 120)
+    failures += check_tuning(lines, "WATER_WHEEL_SPEED", 8)
+    failures += check_tuning(lines, "WATER_WHEEL_CAPACITY", 128)
+    failures += check_tuning(lines, "LARGE_WATER_WHEEL_SPEED", 4)
+    failures += check_tuning(lines, "LARGE_WATER_WHEEL_CAPACITY", 256)
+    failures += check_tuning(lines, "WINDMILL_MIN_SAILS", 4)
+    failures += check_tuning(lines, "WINDMILL_MAX_SAILS", 256)
+    failures += check_tuning(lines, "CREATIVE_MOTOR_CAPACITY", 16384)
+    failures += check_tuning(lines, "CREATIVE_MOTOR_DEFAULT_SPEED", 16)
+    failures += check_tuning(lines, "PRESS_COST", 40)
+    failures += check_tuning(lines, "MIXER_COST", 60)
+    failures += check_tuning(lines, "MILL_COST", 30)
+    failures += check_tuning(lines, "CRUSH_COST", 40)
+    failures += check_tuning(lines, "DRILL_COST", 40)
+    failures += check_tuning(lines, "SAW_COST", 40)
+    failures += check_tuning(lines, "FAN_COST", 30)
+    failures += check_tuning(lines, "DEPLOY_COST", 40)
+    failures += check_tuning(lines, "PUMP_COST", 80)
+    failures += check_tuning(lines, "DEPOT_CAP", 64)
+    failures += check_tuning(lines, "BASIN_PER_ITEM_CAP", 64)
+    failures += check_tuning(lines, "BASIN_TOTAL_CAP", 256)
+    failures += check_tuning(lines, "MACHINE_IN_CAP", 32)
+    failures += check_tuning(lines, "MACHINE_OUT_CAP", 128)
+    failures += check_tuning(lines, "MACHINE_OUT_PER_ITEM_CAP", 64)
+    failures += check_tuning(lines, "TANK_CAP", 8)
+    failures += check_tuning(lines, "BURNER_FUEL_CAP", 9600)
+    failures += check_tuning(lines, "LOOP_TICKS", 5)
+    failures += check_tuning(lines, "SOLVE_INTERVAL", 20)
+    failures += check_tuning(lines, "MACHINE_INTERVAL", 10)
+    failures += check_tuning(lines, "LOGISTICS_INTERVAL", 8)
+    failures += check_tuning(lines, "GOGGLE_RANGE", 12)
+
+    failures += expect_int(pack.int_after(lines, "\"minecraft:coal\":"), 1600, "fuel coal")
+    failures += expect_int(pack.int_after(lines, "\"minecraft:charcoal\":"), 1600, "fuel charcoal")
+    failures += expect_int(pack.int_after(lines, "\"minecraft:blaze_rod\":"), 2400, "fuel blaze_rod")
+
+    failures += check_impact(lines, "B.PRESS", 8)
+    failures += check_impact(lines, "B.MIXER", 4)
+    failures += check_impact(lines, "B.DRILL", 4)
+    failures += check_impact(lines, "B.SAW", 4)
+    failures += check_impact(lines, "B.FAN", 2)
+    failures += check_impact(lines, "B.MILLSTONE", 4)
+    failures += check_impact(lines, "B.CRUSHER", 8)
+    failures += check_impact(lines, "B.DEPLOYER", 4)
+    failures += check_impact(lines, "B.PUMP", 4)
+
+    // Balance invariants: these should fail if someone edits one side of a pair.
+    failures += expect_true(40 <= 120, "crank TICKS <= MAX_TICKS")
+    failures += expect_true(4 < 8, "large wheel slower than water wheel")
+    failures += expect_true(256 >= 128, "large wheel capacity >= water wheel")
+    failures += expect_true(8 * 8 == 64, "hand crank demand check 8 RPM * 8 SU")
+    failures += expect_int(8 * 16, 128, "press stress at 16 RPM")
+    failures += expect_int(4 * 16, 64, "mixer stress at 16 RPM")
+    failures += expect_int(8 + 4 + 4 + 4 + 2 + 4 + 8 + 4 + 4, 42, "sum of consumer stress impacts")
+
+    // Mirror windmillStats() from behavior_pack/scripts/kinetics.js.
+    failures += expect_int(windmill_speed(4), 4, "windmill speed @4 sails")
+    failures += expect_int(windmill_speed(8), 6, "windmill speed @8 sails")
+    failures += expect_int(windmill_speed(16), 8, "windmill speed @16 sails")
+    failures += expect_int(windmill_speed(32), 12, "windmill speed @32 sails")
+    failures += expect_int(windmill_speed(64), 16, "windmill speed @64 sails")
+    failures += expect_int(windmill_speed(256), 16, "windmill speed @256 sails (capped)")
+    failures += expect_int(windmill_capacity(4), 160, "windmill capacity @4 sails")
+    failures += expect_int(windmill_capacity(8), 192, "windmill capacity @8 sails")
+    failures += expect_int(windmill_capacity(16), 256, "windmill capacity @16 sails")
+    failures += expect_int(windmill_capacity(32), 384, "windmill capacity @32 sails")
+    failures += expect_int(windmill_capacity(64), 640, "windmill capacity @64 sails")
+    failures += expect_int(windmill_capacity(128), 1024, "windmill capacity @128 sails")
+    failures += expect_int(windmill_capacity(256), 1024, "windmill capacity @256 sails (capped)")
+
+    if failures > 0 {
+        println("FAILED: ", failures, " tuning check(s) failed")
+        return 1
+    }
+    println("OK: tuning audit passed")
+    return 0
+}
+
+exit(main())

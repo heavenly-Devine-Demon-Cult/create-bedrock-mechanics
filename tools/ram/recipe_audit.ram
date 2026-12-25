@@ -1,0 +1,147 @@
+// Audit recipe files from RAM.
+// Checks every recipe identifier, detects duplicates, tallies shaped /
+// shapeless / furnace recipes, and verifies that every custom namespace item
+// reference resolves to a block or item declared in config.js.
+//
+// Run from the repo root (the shell expands the recipe glob):
+//   ram run tools/ram/recipe_audit.ram . behavior_pack/recipes/*.json
+
+import "lib/pack.ram" as pack
+
+fn contains_id(ids: [Str], id: Str) -> Bool {
+    return index_of(ids, id) >= 0
+}
+
+fn classify(line: Str) -> Str {
+    if contains(line, "\"minecraft:recipe_shaped\"") {
+        return "shaped"
+    }
+    if contains(line, "\"minecraft:recipe_shapeless\"") {
+        return "shapeless"
+    }
+    if contains(line, "\"minecraft:recipe_furnace\"") {
+        return "furnace"
+    }
+    return ""
+}
+
+fn main() -> Int {
+    let cli = args()
+    if len(cli) < 2 {
+        println("usage: ram run tools/ram/recipe_audit.ram <root> <recipe.json>...")
+        return 1
+    }
+    let root = cli[0]
+    let config_path = root + "/behavior_pack/scripts/config.js"
+    if !file_exists(config_path) {
+        println("FAIL cannot read ", config_path)
+        return 1
+    }
+
+    let config = pack.config_lines(root)
+    let blocks = pack.ids_in_map(config, "export const B = {")
+    let items = pack.ids_in_map(config, "export const I = {")
+    let mut known: [Str] = []
+    for id in blocks {
+        push(known, id)
+    }
+    for id in items {
+        push(known, id)
+    }
+
+    println("RAM recipe audit (", len(cli) - 1, " files)")
+    let mut seen: [Str] = []
+    let mut failures = 0
+    let mut shaped = 0
+    let mut shapeless = 0
+    let mut furnace = 0
+    let mut unknown_refs = 0
+    let mut duplicate_ids = 0
+    let mut custom_refs = 0
+
+    let mut index = 1
+    while index < len(cli) {
+        let path = cli[index]
+        index += 1
+        if !file_exists(path) {
+            println("  FAIL missing recipe file ", path)
+            failures += 1
+            continue
+        }
+        let lines = read_lines(path)
+        let mut rid = ""
+        let mut kind = "unknown"
+        let mut ref_count = 0
+        let mut local_bad = 0
+        for line in lines {
+            let t = trim(line)
+            if starts_with(t, "\"identifier\":") {
+                rid = pack.quoted_after(t, "\"identifier\":")
+            }
+            let found_kind = classify(t)
+            if len(found_kind) > 0 {
+                kind = found_kind
+            }
+            if starts_with(t, "\"item\":") {
+                let item = pack.quoted_after(t, "\"item\":")
+                if starts_with(item, "create:") {
+                    ref_count += 1
+                    if !contains_id(known, item) {
+                        println("  FAIL ", path, ": unknown custom item ", item)
+                        local_bad += 1
+                    }
+                }
+            }
+        }
+        if !starts_with(rid, "create:") {
+            println("  FAIL ", path, ": missing create: identifier (got [", rid, "])")
+            failures += 1
+        } else if contains_id(seen, rid) {
+            println("  FAIL ", path, ": duplicate recipe identifier ", rid)
+            duplicate_ids += 1
+        } else {
+            push(seen, rid)
+        }
+
+        if kind == "shaped" {
+            shaped += 1
+        } else if kind == "shapeless" {
+            shapeless += 1
+        } else if kind == "furnace" {
+            furnace += 1
+        } else {
+            println("  FAIL ", path, ": unknown recipe type")
+            failures += 1
+        }
+
+        if ref_count == 0 {
+            println("  FAIL ", path, ": recipe references no custom item")
+            failures += 1
+        }
+        custom_refs += ref_count
+        if local_bad > 0 {
+            unknown_refs += local_bad
+            failures += local_bad
+        }
+    }
+
+    if shaped != 31 || shapeless != 79 || furnace != 4 {
+        println("  FAIL recipe tally: shaped=", shaped, " shapeless=", shapeless, " furnace=", furnace, " (expected 31/79/4)")
+        failures += 1
+    }
+    if len(seen) != 114 {
+        println("  FAIL unique recipe count: got ", len(seen), ", expected 114")
+        failures += 1
+    }
+
+    println("recipes: ", len(seen), " unique (shaped ", shaped, ", shapeless ", shapeless, ", furnace ", furnace, ")")
+    println("custom item references checked: ", custom_refs, ", unknown: ", unknown_refs, ", duplicates: ", duplicate_ids)
+    if failures > 0 {
+        println("FAILED: ", failures, " recipe check(s) failed")
+        return 1
+    }
+    println("OK: recipe audit passed")
+    return 0
+}
+
+exit(main())

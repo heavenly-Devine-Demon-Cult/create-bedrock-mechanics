@@ -1,0 +1,76 @@
+// Shared helpers for the RAM-based repository audits.
+// This file is a named RAM module: only `pub` declarations are visible to
+// importers. RAM accepts English, Romanized Sanskrit and Devanagari keywords;
+// these tools use the English aliases so every contributor can read them.
+
+pub fn config_lines(root: Str) -> [Str] {
+    return read_lines(root + "/behavior_pack/scripts/config.js")
+}
+
+pub fn extract_quoted(line: Str) -> Str {
+    let start = index_of(line, "\"")
+    if start < 0 {
+        return ""
+    }
+    let after = start + 1
+    let rest = line[after..len(line)]
+    let end = index_of(rest, "\"")
+    if end < 0 {
+        return ""
+    }
+    return rest[0..end]
+}
+
+pub fn quoted_after(line: Str, marker: Str) -> Str {
+    let pos = index_of(line, marker)
+    if pos < 0 {
+        return ""
+    }
+    let start = pos + len(marker)
+    let rest = line[start..len(line)]
+    return extract_quoted(rest)
+}
+
+pub fn ids_in_map(lines: [Str], header: Str) -> [Str] {
+    let mut ids: [Str] = []
+    let mut inside = false
+    for line in lines {
+        let t = trim(line)
+        if starts_with(t, header) {
+            inside = true
+        } else if inside {
+            if starts_with(t, "};") {
+                inside = false
+            } else {
+                let id = extract_quoted(t)
+                if starts_with(id, "create:") {
+                    push(ids, id)
+                }
+            }
+        }
+    }
+    return ids
+}
+
+fn value_after(lines: [Str], needle: Str) -> Str {
+    let mut i = 0
+    while i < len(lines) {
+        let t = trim(lines[i])
+        if starts_with(t, needle) {
+            let start = len(needle)
+            let rest = t[start..len(t)]
+            let parts = split(rest, ",")
+            return trim(parts[0])
+        }
+        i += 1
+    }
+    return ""
+}
+
+pub fn int_after(lines: [Str], needle: Str) -> Int {
+    let raw = value_after(lines, needle)
+    if is_int(raw) {
+        return to_int(raw)
+    }
+    return -1
+}

@@ -11,7 +11,9 @@ Exit code 0 = all checks passed.
 from __future__ import annotations
 
 import json
+import os
 import re
+import shutil
 import struct
 import subprocess
 import sys
@@ -754,6 +756,50 @@ def check_lang_coverage(lang, block_ids, item_ids):
             warn(f"lang missing short key item.{iid}")
 
 
+def find_ram_binary():
+    env = os.environ.get("RAM_BIN")
+    if env and Path(env).is_file() and os.access(env, os.X_OK):
+        return env
+    local = ROOT / "tools" / "ram" / "bin" / "ram"
+    if local.is_file() and os.access(local, os.X_OK):
+        return str(local)
+    return shutil.which("ram")
+
+
+def check_ram_tools() -> None:
+    """Run the optional RAM-language audits when the RAM compiler is present.
+
+    The scripts under tools/ram/ are part of the repository tooling written in
+    the author's RAM language. They need the external `ram` binary (not
+    bundled); if it is missing, validation skips them with a notice instead of
+    failing. Set RAM_BIN or put `ram` on PATH to enable them.
+    """
+    ram = find_ram_binary()
+    if not ram:
+        stats["ram_audits_skipped"] = 1
+        return
+    recipes = sorted(p.relative_to(ROOT).as_posix() for p in (BP / "recipes").glob("*.json"))
+    commands = [
+        [ram, "run", "tools/ram/verify_tuning.ram", "."],
+        [ram, "run", "tools/ram/lang_audit.ram", "."],
+        [ram, "run", "tools/ram/recipe_audit.ram", ".", *recipes],
+    ]
+    passed = 0
+    for cmd in commands:
+        try:
+            r = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True, timeout=60)
+        except Exception as e:  # pragma: no cover
+            err(f"RAM audit could not run ({' '.join(cmd)}): {e}")
+            continue
+        if r.returncode != 0:
+            detail = (r.stdout + r.stderr).strip().splitlines()
+            tail = " | ".join(detail[-4:]) if detail else f"exit {r.returncode}"
+            err(f"RAM audit failed ({cmd[2]}): {tail}")
+        else:
+            passed += 1
+    stats["ram_audits"] = passed
+
+
 def main() -> int:
     errors.clear()
     warnings.clear()
@@ -775,6 +821,7 @@ def main() -> int:
     check_recipes(docs, block_ids, item_ids)
     check_docs_refs(docs, block_ids, item_ids)
     check_lang_coverage(lang, block_ids, item_ids)
+    check_ram_tools()
 
     if cfg_blocks:
         missing = cfg_blocks - block_ids
@@ -799,6 +846,10 @@ def main() -> int:
     print(f"Item textures:        {stats.get('item_textures', 0)}")
     print(f"Lang keys:            {stats.get('lang_keys', 0)}")
     print(f"Script files:         {stats.get('script_files', 0)}")
+    if "ram_audits" in stats:
+        print(f"RAM audits:           {stats['ram_audits']} program(s) passed")
+    else:
+        print("RAM audits:           skipped (RAM compiler not found; see tools/ram/README.md)")
     print()
     if warnings:
         print(f"Warnings ({len(warnings)}):")
